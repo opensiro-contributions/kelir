@@ -41,6 +41,7 @@ Opensiro tests whether VSM-informed organizational descriptions make harness eng
 | --- | --- | --- |
 | Independent decision | gate/log | separate reviewer and digest |
 | Corrective feedback | deny | re-audit and unresolved |
+**Existing-composition check (PR #124):** A trusted external gate can already invoke a reviewer, read separate evidence and return corrective deny/reason with a bounded retry. Generic fail-open and exhausted-deny behavior and absence of an audit-specific final-candidate receipt mean a full equivalent first-party C path is not established. Reuse these existing ports; compare against an external script/wrapper, not a hypothetical absence of all audit. See canonical receipt.
 **Distinctness and falsifier:** Existing complete independent audit constructor, worker-owned verdict, stale acceptance or no corrective feedback refutes design.
 ## 4. Priorities and minimum sufficient result
 - **P0:** Opt-in independent audit.
@@ -61,7 +62,7 @@ Matched native vs constructor test, review and maintenance. **Cost status:** `NO
 ## 8. Decision / handoff
 **Proposal-stage decision:** GO
 **Research disposition:** NEEDS_EVIDENCE
-**Decision reason / next permitted step:** Source-supported untested design; verify case and owner control before further work.
+**Decision reason / next permitted step:** Source-supported untested design; owner control and history verified, native channel still blocked; no POST.
 **Agent/developer handoff:** [constructor-sufficiency.md](constructor-sufficiency.md) and [roadmap.md](roadmap.md).
 **Rights and publication:** MIT [LICENSE-MIT](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/LICENSE-MIT); [CONTRIBUTING.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/CONTRIBUTING.md) spec-first, feature boundary, cross-platform, footprint, tests/docs/scrub. No separate CLA/DCO file found in bounded tracked-path check. Owner RESUME recorded on 2026-12-02; ACTIVE/ALLOW. No public consent. Native form/channel verification blocked. No public fork Issue or original Issue/comment/PR authorized.
 **AI disclosure:** Prepared with AI assistance; no native tests or independent review.
