@@ -8,20 +8,22 @@
 - Accepted assessment blob SHA: c6939764c1c3241975665d9cba944ea110f471e0
 - Accepted review ref: 678662989001d8529419ef04e699bec5c821a142
 - Accepted reviewed at: 2026-11-29
-- Profile / Skills: 0.2.4 / 0.3.8, 3 days old
+- Accepted Profile version: 0.2.4
+- Accepted Methodology version: 0.3.8
+- Accepted review age: 3 days
 - System in focus: installed root and native descendant tree; optional trusted gates
 - Accepted VSM vector: S1=A · S2=— · S3=A(P) · S3*=— · S4=— · S5=—
 - Target transition: S3*=— -> S3*=C
-- Proposed C construction: Opt-in audit-specific turn_end contract: separate developer-composed reviewer reads independently selected evidence, returns accept/challenge/unavailable bound to candidate/evidence digest. Challenge feeds existing steering, new candidate requires fresh audit; failed/stale/exhausted verdict explicitly unresolved. Ordinary gates unchanged when disabled; no sandbox guarantee.
+- Proposed C construction: Opt-in audit-specific turn_end contract: separate developer-composed reviewer reads independently selected evidence, returns accept/challenge/unavailable bound to candidate/evidence digest. Challenge feeds existing steering, new candidate requires fresh audit; failed/stale/exhausted verdict explicitly unresolved. Ordinary gates unchanged when disabled; no sandbox guarantee. Already echoed output is provisional; a rewrite or subsequent steering changing the final candidate invalidates the verdict.
 - C sufficiency falsifier: Existing complete independent audit constructor, worker-owned verdict, stale acceptance or no corrective feedback refutes design.
 ## Rights and authority
-MIT [LICENSE-MIT](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/LICENSE-MIT); [CONTRIBUTING.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/CONTRIBUTING.md) spec-first, feature boundary, cross-platform, footprint, tests/docs/scrub. No separate CLA/DCO file found in bounded tracked-path check. No public consent. New bootstrap PAUSE/DORMANT absent separate ALLOW.
+MIT [LICENSE-MIT](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/LICENSE-MIT); [CONTRIBUTING.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/CONTRIBUTING.md) spec-first, feature boundary, cross-platform, footprint, tests/docs/scrub. No separate CLA/DCO file found in bounded tracked-path check. Owner RESUME in current conversation recorded on 2026-12-02 at metadata commit daf0d7f2ae89b58f13be98f609d4416bf5f6c518; ACTIVE/ALLOW. No public consent.
 ## Existing work / overlap
-Native turn_end deny/steer, fail-open errors, once-per-turn generic veto, log and trusted config: [docs/reference/gates.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/docs/reference/gates.md); built-ins hint/timebox, brief copies context. Open Issues/PRs empty; merged PR #2 timebox and #11 request compaction, bounded historical diff review.
+Native turn_end deny/steer, fail-open errors, once-per-turn generic veto, log and trusted config: [docs/reference/gates.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/docs/reference/gates.md); built-ins hint/timebox, brief copies context. Open Issues/PRs empty; merged PR #2 timebox and #11 request compaction, read back changed files and relevant turn/gate diff for merged PR #2 and #11; no equivalent audit contract found. Native GraphQL reports Discussions disabled and no effective Issue templates despite checked-in YAML form; current publication destination gate blocks.
 ## Parallel contribution-on-top review
 - Evaluation object: independent completion audit at deployed turn boundary
-- Existing-work overlap: Native turn_end deny/steer, fail-open errors, once-per-turn generic veto, log and trusted config: [docs/reference/gates.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/docs/reference/gates.md); built-ins hint/timebox, brief copies context. Open Issues/PRs empty; merged PR #2 timebox and #11 request compaction, bounded historical diff review.
-- Our on-top contribution: Opt-in audit-specific turn_end contract: separate developer-composed reviewer reads independently selected evidence, returns accept/challenge/unavailable bound to candidate/evidence digest. Challenge feeds existing steering, new candidate requires fresh audit; failed/stale/exhausted verdict explicitly unresolved. Ordinary gates unchanged when disabled; no sandbox guarantee.
+- Existing-work overlap: Native turn_end deny/steer, fail-open errors, once-per-turn generic veto, log and trusted config: [docs/reference/gates.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/docs/reference/gates.md); built-ins hint/timebox, brief copies context. Open Issues/PRs empty; merged PR #2 timebox and #11 request compaction, read back changed files and relevant turn/gate diff for merged PR #2 and #11; no equivalent audit contract found. Native GraphQL reports Discussions disabled and no effective Issue templates despite checked-in YAML form; current publication destination gate blocks.
+- Our on-top contribution: Opt-in audit-specific turn_end contract: separate developer-composed reviewer reads independently selected evidence, returns accept/challenge/unavailable bound to candidate/evidence digest. Challenge feeds existing steering, new candidate requires fresh audit; failed/stale/exhausted verdict explicitly unresolved. Ordinary gates unchanged when disabled; no sandbox guarantee. Already echoed output is provisional; a rewrite or subsequent steering changing the final candidate invalidates the verdict.
 - Incremental benefit: HYPOTHETICAL traceable independent acceptance/challenge/unresolved.
 - Decision scope: proposed S3* only, not product adoption or regrade.
 ## Function ownership
@@ -53,3 +55,11 @@ Matched external script vs constructor; compare false accept, effort, audit call
 - Result: PLAN_ONLY
 - External issue: DRAFT — NOT PUBLISHED
 No product changes or tests.
+
+- Publication review source HEAD: 072067cea30e88e2f21e2201c8c3d862e716923c
+- Publication review action: original_issue
+- Publication review destination: https://github.com/adhikasp/kelir
+- Publication review title SHA256: 693b06d92b7bc3f95110a16bfdbb10a042ea9f0c8a5a24962309c44acb5509ba
+- Publication review history SHA256: 7b1544b1b00cd08562fb5a8c2e74e1d43fba2588b416084b85e3955cac9c0534
+- Publication review resolution: NEW_DISTINCT_OUTCOME
+- Publication review rationale: Bounded named archive at 5e641ec9401b40800080791b2e490491522b1734 and live original search found no prior matching publication or original Issue/PR; no maintainer feedback identified. Merged [PR #2](https://github.com/adhikasp/kelir/pull/2) adds timebox/denial budget; [PR #11](https://github.com/adhikasp/kelir/pull/11) handles request compaction. Neither establishes the independent reviewer decision and candidate-bound receipt. Existing trusted gate remains baseline. Distinct hypothetical outcome is explicit independent audit acceptance/challenge/unavailable and corrective feedback. Not global novelty or measured benefit. Native channel remains blocked pending verified effective form/blank route.
