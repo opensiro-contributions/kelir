@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-02T162528Z--roadmap-bootstrap",
+  "recorded_at": "2026-12-02T16:25:28Z",
+  "actor": "OpenSiro AI-assisted roadmap",
+  "kind": "DECISION",
+  "decision": "INITIAL_BOOTSTRAP_PAUSE",
+  "case_id": "independent-turn-audit-20261202",
+  "evidence_urls": [
+    "https://github.com/opensiro/upstream/blob/6281adbff6ba8303f9b17db55c7166e02ac21bf6/PROTOCOL.md",
+    "https://github.com/opensiro/upstream/issues/58"
+  ],
+  "next_action": "Await explicit owner RESUME; no public Issue consent"
+}

@@ -1,0 +1,67 @@
+# kelir — independent turn audit (Opensiro roadmap)
+**PLAN_ONLY · GO · NEEDS_EVIDENCE · DRAFT — NOT PUBLISHED**
+
+**One-sentence proposal:** Add optional independent completion audit to turn_end.
+**Canonical decision receipt:** [roadmap.md](roadmap.md)
+**Technical companion:** [constructor-sufficiency.md](constructor-sufficiency.md)
+**Working fork:** opensiro-contributions/kelir
+**Case:** .opensiro/issues/independent-turn-audit-20261202/ on opensiro/meta
+
+## 1. Why Opensiro and central accepted VSM assessment
+Opensiro tests whether VSM-informed organizational descriptions make harness engineering more systematic. This is a research hypothesis, not proven cost reduction or a requirement to adopt VSM.
+### Central starting point — accepted Index, not the target
+> ACCEPTED HISTORICAL INDEX — not current-HEAD grades or proposed after-states
+> **S1=A · S2=— · S3=A(P) · S3*=— · S4=— · S5=—**
+
+[Accepted Index](https://github.com/opensiro/vsm-harness-index/blob/790a0237f4e95e700654a6dd122ea00b7879a599/assessments/ke/kelir.md), Index commit 790a0237f4e95e700654a6dd122ea00b7879a599, blob c6939764c1c3241975665d9cba944ea110f471e0, review_ref 678662989001d8529419ef04e699bec5c821a142, reviewed_at 2026-11-29, Profile 0.2.4 / Skills 0.3.8.
+**Repository-wide audit:** Installed CLI/TUI/headless/channel root and native children; model/provider, events/resume, IPC, gates, sources/skills, trust, examples and tests/CI. [README.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/README.md), [docs/reference/children.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/docs/reference/children.md); adjacent development reviews/CI excluded.
+| Function / role | Historical Index state | Current owner/closure | Candidate |
+| --- | --- | --- | --- |
+| **S1 · Operations** | A | Model-directed turn/tool loop; [src/core/session/turnloop.rs](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/src/core/session/turnloop.rs) | NO_TARGET: already A |
+| **S2 · Coordination** | — | Child caps/provider limits; [src/features/children/mod.rs](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/src/features/children/mod.rs) | DEFER: new inter-child conflict protocol broadens scope |
+| **S3 · Current management** | A(P) | Root child start/kill and human steering; [src/features/children/cli.rs](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/src/features/children/cli.rs) | NO_TARGET: already A(P) |
+| **S3* · Independent review** | — | Generic gates/observe; example checks hedges/tool count, not independent evidence; [examples/gates/verify_before_claim.py](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/examples/gates/verify_before_claim.py) | P0: independent audit contract |
+| **S4 · Future adaptation** | — | Model switch, not future adaptation loop; [src/features/models.rs](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/src/features/models.rs) | DEFER: broader prospective state |
+| **S5 · Identity/policy** | — | User-owned trust/config; [src/sys/trust.rs](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/src/sys/trust.rs) | NO_TARGET: preserve parent rights |
+**Interpretation:** `A` = autonomous agent owns closed function; `C` = function-specific first-party construction path for developer-composed autonomous ownership; `P` = supported parent-governed S3/S4/S5 mode; `A(P)`/`C(P)` = independently evidenced additional parent mode; `—` = bounded absence of material first-party path; `?` = unresolved. These are **ownership categories, not quality ranks**.
+**Priority rationale:** S3* reuses gate/log/steering. S2 needs new inter-child protocol, S4 broader prospective state, S5 user-reserved, S1/S3 already autonomous.
+**Deliberate exclusions / methodology challenge:** Thin-core intent documented; individual function omissions not inferred. Falsifier: existing independent audit.
+**Contributor / maintainer interests (OPTIONAL):** NOT_STATED.
+## 2. Selected construction hypothesis and operator outcome
+**Target transition:** S3*=— -> S3*=C
+**Function-specific disturbance:** Hypothetical false completion claim.
+**Proposed C capability (P0):** Opt-in audit-specific turn_end contract: separate developer-composed reviewer reads independently selected evidence, returns accept/challenge/unavailable bound to candidate/evidence digest. Challenge feeds existing steering, new candidate requires fresh audit; failed/stale/exhausted verdict explicitly unresolved. Ordinary gates unchanged when disabled; no sandbox guarantee.
+**Best native operator alternative:** Trusted external gate script and manual reviewer.
+**Expected user benefit:** HYPOTHETICAL traceable independent judgment and correction.
+**Architectural sufficiency argument:** Separate reviewer owns verdict; scoped gate returns judgment and correction; digest prevents stale acceptance.
+## 3. Existing native work versus missing construction
+**Track A — native coverage:** Native turn_end deny/steer, fail-open errors, once-per-turn generic veto, log and trusted config: [docs/reference/gates.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/docs/reference/gates.md); built-ins hint/timebox, brief copies context. Open Issues/PRs empty; merged PR #2 timebox and #11 request compaction, bounded historical diff review.
+**Track B — independent on-top C construction:** Opt-in audit-specific turn_end contract: separate developer-composed reviewer reads independently selected evidence, returns accept/challenge/unavailable bound to candidate/evidence digest. Challenge feeds existing steering, new candidate requires fresh audit; failed/stale/exhausted verdict explicitly unresolved. Ordinary gates unchanged when disabled; no sandbox guarantee.
+| Requirement | Existing | Missing |
+| --- | --- | --- |
+| Independent decision | gate/log | separate reviewer and digest |
+| Corrective feedback | deny | re-audit and unresolved |
+**Distinctness and falsifier:** Existing complete independent audit constructor, worker-owned verdict, stale acceptance or no corrective feedback refutes design.
+## 4. Priorities and minimum sufficient result
+- **P0:** Opt-in independent audit.
+- **P1:** Spec, trust, receipt, feedback, tests/docs.
+- **P2:** NONE.
+**Proposed C-sufficiency verdict:** PROPOSED_C_SUFFICIENT conditional on implementation and tests.
+## 5. Proposed acceptance and stop gates
+**Future positive test:** Worker falsely claims tests passed; independent failing evidence yields challenge, correction, new digest and accepted receipt.
+**Future negative test:** Missing/untrusted reviewer, stale digest, timeout or exhaustion never becomes verified; disabled baseline unchanged.
+**Proposed falsifier:** Existing complete independent audit constructor, worker-owned verdict, stale acceptance or no corrective feedback refutes design.
+**Validation state:** NOT_RUN
+## 6. Independent paths
+**Original-native contribution:** Discuss gate contract only after separate permission.
+**Profile / Skills:** No correction established.
+**Domain fork:** Optional MIT research fork under owner control.
+## 7. Cost hypothesis
+Matched native vs constructor test, review and maintenance. **Cost status:** `NOT_MEASURED`.
+## 8. Decision / handoff
+**Proposal-stage decision:** GO
+**Research disposition:** NEEDS_EVIDENCE
+**Decision reason / next permitted step:** Source-supported untested design; verify case and owner control before further work.
+**Agent/developer handoff:** [constructor-sufficiency.md](constructor-sufficiency.md) and [roadmap.md](roadmap.md).
+**Rights and publication:** MIT [LICENSE-MIT](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/LICENSE-MIT); [CONTRIBUTING.md](https://github.com/adhikasp/kelir/blob/072067cea30e88e2f21e2201c8c3d862e716923c/CONTRIBUTING.md) spec-first, feature boundary, cross-platform, footprint, tests/docs/scrub. No separate CLA/DCO file found in bounded tracked-path check. No public consent. New bootstrap PAUSE/DORMANT absent separate ALLOW. No public fork Issue or original Issue/comment/PR authorized.
+**AI disclosure:** Prepared with AI assistance; no native tests or independent review.
