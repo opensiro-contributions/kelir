@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-02T162931Z--owner-resume-kelir",
+  "recorded_at": "2026-12-02T16:29:31Z",
+  "actor": "OpenSiro owner via current conversation",
+  "kind": "DECISION",
+  "decision": "RESUME",
+  "case_id": "independent-turn-audit-20261202",
+  "evidence_urls": [
+    "https://github.com/opensiro-contributions/kelir/commit/5167e2df82ef2dfdd4bc516b7a7b860cf6992636"
+  ],
+  "next_action": "Prepare exact original Issue for separate owner consent via Siro VM",
+  "owner_instruction": "RESUME adhikasp/kelir; ACTIVE/ALLOW; prepare full Issue for approval, not publication"
+}
