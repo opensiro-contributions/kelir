@@ -10,13 +10,13 @@ When a coding session reports that tests passed, an operator may want a separate
 
 Could kelir expose an optional, audit-specific contract on its existing `turn_end` gate? The developer would supply an independent reviewer, rather than kelir shipping a mandatory reviewer or growing the core prompt. A reviewer could accept, challenge, or report unavailable against a specific candidate and independently selected evidence. A challenge would return a reason through existing steering; a changed candidate would need a fresh verdict.
 
-**What exists today:** [Gate documentation](https://github.com/adhikasp/kelir/blob/02e5da7b6431306aa267c3fe881f0f0b9fe21e04/docs/reference/gates.md) describes trusted configurable gates, allow/deny/rewrite, bounded denial, fail-open errors and logged results. [Turn loop](https://github.com/adhikasp/kelir/blob/02e5da7b6431306aa267c3fe881f0f0b9fe21e04/src/core/session/turnloop.rs) already returns a denial to the running model.
+**What exists today:** [Gate documentation](https://github.com/adhikasp/kelir/blob/72299f325338dba089725186e1ef365724fbe323/docs/reference/gates.md) describes trusted configurable gates, allow/deny/rewrite, bounded denial, fail-open errors and logged results. [Turn loop](https://github.com/adhikasp/kelir/blob/72299f325338dba089725186e1ef365724fbe323/src/core/session/turnloop.rs) already returns a denial to the running model.
 
 **What may be missing:** A function-specific independent audit verdict and receipt bound to the exact candidate/evidence, with explicit unresolved status on failure or exhaustion. The worker's own claim would not count as independent evidence.
 
-**Closest existing project-native solution:** A trusted external gate can inspect the log and deny a turn. [verify_before_claim.py](https://github.com/adhikasp/kelir/blob/02e5da7b6431306aa267c3fe881f0f0b9fe21e04/examples/gates/verify_before_claim.py) checks hedging and whether a tool ran, not whether the claimed result is correct. A custom independent gate script is the baseline; if it already suffices, a core change may not be worthwhile.
+**Closest existing project-native solution:** A trusted external gate can inspect the log and deny a turn. [verify_before_claim.py](https://github.com/adhikasp/kelir/blob/72299f325338dba089725186e1ef365724fbe323/examples/gates/verify_before_claim.py) checks hedging and whether a tool ran, not whether the claimed result is correct. A custom independent gate script is the baseline; if it already suffices, a core change may not be worthwhile.
 
-**Existing discussion:** The bounded live review on 2026-12-03 found [open Issue #12](https://github.com/adhikasp/kelir/issues/12) about provider credential timeouts and [closed Issue #13](https://github.com/adhikasp/kelir/issues/13) about image token estimation, resolved by [PR #14](https://github.com/adhikasp/kelir/pull/14); [PR #15](https://github.com/adhikasp/kelir/pull/15) updates the observe estimate explanation. These changes do not supply the proposed audit contract. No open PRs were found; Discussions are disabled. [Merged timebox PR #2](https://github.com/adhikasp/kelir/pull/2) and [merged request-compaction PR #11](https://github.com/adhikasp/kelir/pull/11) touch the turn/gate path but do not establish this independent audit contract. No overlapping proposal was identified in the checked scope; this is not exhaustive history.
+**Existing discussion:** The bounded live review on 2026-12-03 found [open Issue #12](https://github.com/adhikasp/kelir/issues/12) about provider credential timeouts and [closed Issue #13](https://github.com/adhikasp/kelir/issues/13) about image token estimation, resolved by [PR #14](https://github.com/adhikasp/kelir/pull/14); [PR #15](https://github.com/adhikasp/kelir/pull/15) updates the observe estimate explanation. These changes do not supply the proposed audit contract. No open PRs were found; Discussions are disabled. [Merged timebox PR #2](https://github.com/adhikasp/kelir/pull/2) and [merged request-compaction PR #11](https://github.com/adhikasp/kelir/pull/11) touch the turn/gate path but do not establish this independent audit contract. [PR #16](https://github.com/adhikasp/kelir/pull/16) fixes closed-pipe CLI exits and [commit 72299f3](https://github.com/adhikasp/kelir/commit/72299f325338dba089725186e1ef365724fbe323) fixes TUI stream rendering and adds clipboard image input. Neither changes the audit decision or feedback path. No overlapping proposal was identified in the checked scope; this is not exhaustive history.
 
 ### User-facing impact
 
@@ -34,7 +34,7 @@ Opensiro uses a public Viable System Model (VSM) harness assessment to describe 
 
 **Boundary:** Installed kelir Rust binary, root session and native descendant tree, interactive/headless/channel modes and optional trusted gates; repository-development reviewers and CI are adjacent, not deployed organizational actors.
 
-**Current original HEAD:** [02e5da7b6431306aa267c3fe881f0f0b9fe21e04](https://github.com/adhikasp/kelir/commit/02e5da7b6431306aa267c3fe881f0f0b9fe21e04), observed 2026-12-03, separate from the historical review.
+**Current original HEAD:** [72299f325338dba089725186e1ef365724fbe323](https://github.com/adhikasp/kelir/commit/72299f325338dba089725186e1ef365724fbe323), observed 2026-12-03, separate from the historical review.
 
 | Key | Organizational function | Historical state | Evidence or limitation |
 | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ These are ownership and constructibility states, not quality ranks. We welcome c
 
 **Construction hypothesis:** S3*=— -> S3*=C. This is a proposed future constructor, not a new Index classification or a shipped capability.
 
-**Native building blocks:** [Gate configuration](https://github.com/adhikasp/kelir/blob/02e5da7b6431306aa267c3fe881f0f0b9fe21e04/src/features/gates/config.rs), [runner](https://github.com/adhikasp/kelir/blob/02e5da7b6431306aa267c3fe881f0f0b9fe21e04/src/features/gates/runner.rs), [gate feature](https://github.com/adhikasp/kelir/blob/02e5da7b6431306aa267c3fe881f0f0b9fe21e04/src/features/gates/feature.rs) and turn loop.
+**Native building blocks:** [Gate configuration](https://github.com/adhikasp/kelir/blob/72299f325338dba089725186e1ef365724fbe323/src/features/gates/config.rs), [runner](https://github.com/adhikasp/kelir/blob/72299f325338dba089725186e1ef365724fbe323/src/features/gates/runner.rs), [gate feature](https://github.com/adhikasp/kelir/blob/72299f325338dba089725186e1ef365724fbe323/src/features/gates/feature.rs) and turn loop.
 
 **Minimal proposed addition:** An opt-in audit input/receipt contract for a developer-composed independent decision actor; bind acceptance to an immutable candidate/evidence digest and return corrective feedback or explicit unresolved status. Re-audit if a rewrite or subsequent steering changes the candidate.
 
