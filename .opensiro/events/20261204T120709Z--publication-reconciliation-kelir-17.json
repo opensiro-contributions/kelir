@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "20261204T120709Z--publication-reconciliation-kelir-17",
+  "recorded_at": "2026-12-04T12:07:09.256467+00:00",
+  "actor": "ChatGPT executor via Siro VM (readback/reconciliation only)",
+  "kind": "PUBLICATION_VERIFIED",
+  "decision": "ORIGINAL_ISSUE_PUBLISHED_RECONCILED",
+  "case_id": "independent-turn-audit-20261202",
+  "original_issue_url": "https://github.com/adhikasp/kelir/issues/17",
+  "original_issue_number": 17,
+  "original_repository": "adhikasp/kelir",
+  "publisher": "xLagerFeuer",
+  "matching_approved_case_ref": "c4fdb0849f9c9ae6c93544f293fafdc0ea7d76f4",
+  "source_head": "72299f325338dba089725186e1ef365724fbe323",
+  "title_sha256": "693b06d92b7bc3f95110a16bfdbb10a042ea9f0c8a5a24962309c44acb5509ba",
+  "body_sha256": "9eabbfd234e6f470967b7379f4f3d999d5cf9201cced8602a5716fdb5f4d3742",
+  "prepost_recheck": "CHANGED_OR_UNVERIFIED / REUSE_EXISTING",
+  "original_post_runtime": "NOT_VERIFIED",
+  "original_prepost_recheck": "NOT_VERIFIED",
+  "readback": "EXACT_MATCH",
+  "created_at": "2026-12-04T12:04:00Z",
+  "new_post_performed": false,
+  "evidence_urls": [
+    "https://github.com/adhikasp/kelir/issues/17",
+    "https://github.com/opensiro-contributions/kelir/commit/c4fdb0849f9c9ae6c93544f293fafdc0ea7d76f4"
+  ],
+  "next_action": "Observe original maintainer feedback; no further outreach or implementation authorized"
+}
